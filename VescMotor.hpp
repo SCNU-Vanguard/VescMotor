@@ -169,7 +169,7 @@ class VescMotor
     TimedPack timed{};
     timed.pack = pack;
     timed.rx_us = LibXR::Timebase::GetMicroseconds();
-    rx_snapshot_.Publish(timed);
+    rx_snapshot_.Store(timed);
   }
 
   void DecodeStatus(const LibXR::CAN::ClassicPack& pack)
